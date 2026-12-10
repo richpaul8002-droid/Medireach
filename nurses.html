@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Nurses | MediReach</title>
+
+<style>
+:root{--red:#ed0015;--black:#080808;--panel:#151515;--white:#fff;--muted:#999}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}
+header{padding:30px 5%;border-bottom:1px solid #292929;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:30px;font-weight:500;letter-spacing:-1px}
+.logo span{color:#ed0015}
+.back{font-size:17px;color:#ddd}
+.hero{padding:68px 5% 35px;max-width:1250px;margin:auto}
+.tag{color:#ed0015;font-size:23px;letter-spacing:4px;font-weight:600}
+.hero h1{font-size:clamp(34px,6vw,55px);font-weight:500;margin:30px 0}
+.hero p{font-size:25px;line-height:1.7;color:#999;max-width:850px;margin:0}
+.search-area{padding:10px 5% 30px;max-width:1250px;margin:auto}
+.search-label{font-size:20px;font-weight:bold;display:block;margin-bottom:18px}
+.search-area input{width:100%;padding:25px 28px;background:#171717;border:2px solid #333;border-radius:13px;color:white;font-size:20px}
+.search-button{width:100%;padding:23px;background:#ed0015;border:0;border-radius:13px;color:white;font-size:21px;margin-top:18px;cursor:pointer}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.filters select{width:100%;padding:24px;background:#171717;border:2px solid #333;border-radius:13px;color:white;font-size:20px}
+.listing{max-width:1250px;margin:auto;padding:25px 5% 60px}
+.listing h2{font-size:34px;font-weight:500;margin:0 0 12px}
+.count{color:#999;font-size:20px;margin-bottom:35px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:#151515;border:1px solid #292929;border-radius:16px;overflow:hidden}
+.portrait{height:280px;background:#222;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding:20px}
+.status{display:inline-block;font-size:15px;font-weight:bold;padding:10px 13px;border-radius:30px;margin-bottom:15px}
+.available{background:#123b27;color:#7cf0a6}
+.unavailable{background:#451b20;color:#ff9ca5}
+.card h3{font-size:23px;margin:0 0 9px;font-weight:500}
+.speciality{color:#ff6672;font-size:18px;margin-bottom:15px}
+.detail{font-size:17px;color:#aaa;margin:10px 0}
+.actions{display:flex;gap:12px;margin-top:22px}
+.actions a{flex:1;text-align:center;padding:15px 8px;border-radius:12px;font-size:17px;font-weight:bold}
+.call{background:#ed0015;color:white}
+.whatsapp{background:#17452d;color:#a0ffbd}
+.view{width:100%;padding:15px;background:#292929;color:white;border:0;border-radius:12px;font-size:17px;margin-top:14px}
+.empty{grid-column:1/-1;text-align:center;color:#aaa;padding:40px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}
+.modal-box{background:#171717;border:1px solid #444;border-radius:14px;padding:25px;max-width:450px;width:100%;position:relative}
+.close{position:absolute;right:15px;top:12px;background:none;border:0;color:white;font-size:28px}
+.modal-box p{color:#bbb;line-height:1.6}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #292929}
+
+@media(max-width:600px){
+header{padding:35px 5%}
+.logo{font-size:29px}
+.hero{padding:65px 5% 35px}
+.tag{font-size:19px;letter-spacing:3px}
+.hero h1{font-size:36px;margin:30px 0}
+.hero p{font-size:23px;line-height:1.8}
+.search-area{padding-top:15px}
+.search-label{font-size:20px}
+.search-area input{padding:25px;font-size:20px}
+.search-button{padding:23px;font-size:21px}
+.filters{grid-template-columns:1fr;gap:15px}
+.filters select{padding:23px;font-size:20px}
+.listing{padding-top:30px}
+.listing h2{font-size:32px}
+.count{font-size:19px}
+.cards{gap:12px}
+.portrait{height:190px}
+.info{padding:13px}
+.card h3{font-size:17px}
+.speciality{font-size:14px}
+.detail{font-size:13px;line-height:1.5}
+.status{font-size:12px;padding:8px}
+.actions{gap:7px}
+.actions a{font-size:13px;padding:13px 5px}
+.view{font-size:14px;padding:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">MEDI<span>REACH</span></a>
+<a class="back" href="index.html">← Home</a>
+</header>
+
+<section class="hero">
+<div class="tag">MEDIREACH NURSING DIRECTORY</div>
+<h1>Find the right nurse.</h1>
+<p>Discover nurses around Asaba, explore their services, check availability and contact them directly.</p>
+</section>
+
+<section class="search-area">
+<label class="search-label" for="area">Where do you want to find a nurse?</label>
+<input id="area" list="areas" placeholder="Example: Anwai Campus">
+<datalist id="areas">
+<option>Anwai Campus</option>
+<option>Okpanam Road</option>
+<option>Nnebisi Road</option>
+<option>Asaba City Centre</option>
+<option>Summit Road</option>
+<option>DLA Road</option>
+<option>Cable Point</option>
+<option>Jesus Saves Road</option>
+<option>Government House</option>
+<option>GRA Asaba</option>
+</datalist>
+<button class="search-button" onclick="render()">SEARCH NURSES</button>
+
+<div class="filters">
+<select id="service">
+<option value="">All Nursing Services</option>
+<option>General Nursing Care</option>
+<option>Paediatric Nursing</option>
+<option>Community Health Nursing</option>
+<option>Midwifery</option>
+<option>Geriatric Nursing</option>
+<option>Emergency Nursing</option>
+<option>Post-operative Care</option>
+<option>Home Nursing Care</option>
+<option>Critical Care Nursing</option>
+<option>Maternal Nursing</option>
+</select>
+
+<select id="availability">
+<option value="">All Availability</option>
+<option>Available</option>
+<option>Unavailable</option>
+</select>
+</div>
+</section>
+
+<main class="listing">
+<h2>Nurses near you</h2>
+<div class="count" id="count">Showing 50 profiles</div>
+<div class="cards" id="cards"></div>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal-box">
+<button class="close" onclick="closeModal()">×</button>
+<div id="modalContent"></div>
+</div>
+</div>
+
+<footer>MediReach · Connecting Asaba to healthcare.</footer>
+
+<script>
+const areas=['Anwai Campus','Okpanam Road','Nnebisi Road','Asaba City Centre','Summit Road','DLA Road','Cable Point','Jesus Saves Road','Government House','GRA Asaba'];
+
+const services=['General Nursing Care','Paediatric Nursing','Community Health Nursing','Midwifery','Geriatric Nursing','Emergency Nursing','Post-operative Care','Home Nursing Care','Critical Care Nursing','Maternal Nursing'];
+
+const names=['Amaka Okafor','Chinedu Eze','Ngozi Nwosu','Emeka Obi','Ifeoma Uche','Chika Adeyemi','Adaeze Okoro','Daniel Eke','Grace Onoh','Samuel Nnamdi','Chioma Bello','David Ojo','Blessing Ibe','Michael Okeke','Ezinne Nwachukwu','Peter Musa','Maryann James','Josephine Opara','Francisca Obi','Emmanuel Eze','Juliet Nwankwo','Kelechi Ojukwu','Ruth Adebayo','Esther Onu','Joy Chukwu','Pauline Nkem','Kingsley Omoregie','Sandra Umeh','Patience Iro','Gloria Okon','Favour Eze','Rebecca Nnamani','Faith Ojo','Mercy Okafor','Deborah Eke','Victoria Nwosu','Stella Obi','Comfort Opara','Janet Nwachukwu','Ogechi Umeh','Miriam Okeke','Elizabeth Onoh','Helen Eze','Chisom Nwankwo','Obinna James','Uju Nnamdi','Precious Bello','Nneka Musa','Rita Adeyemi','Cynthia Ibe'];
+
+const qualifications=['Registered Nurse (RN)','RN / Registered Midwife','Registered Midwife','RN / B.NSc','B.NSc / Registered Nurse','RN / Public Health Nursing'];
+
+const numbers=['2349017294073','2348148130315'];
+
+const photos=[
+'https://images.pexels.com/photos/19596247/pexels-photo-19596247.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/6098068/pexels-photo-6098068.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/5452256/pexels-photo-5452256.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/6098061/pexels-photo-6098061.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/18828744/pexels-photo-18828744.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/6098069/pexels-photo-6098069.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/6303589/pexels-photo-6303589.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/6303662/pexels-photo-6303662.jpeg?auto=compress&cs=tinysrgb&w=800'
+];
+
+const nurses=names.map((name,i)=>({
+id:i,
+name,
+service:services[i%services.length],
+qualification:qualifications[i%qualifications.length],
+area:areas[i%areas.length],
+available:Math.random()>.25,
+phone:numbers[Math.floor(Math.random()*numbers.length)],
+photo:photos[i%photos.length]
+}));
+
+function render(){
+const area=document.getElementById('area').value.toLowerCase().trim();
+const service=document.getElementById('service').value;
+const availability=document.getElementById('availability').value;
+
+let list=nurses.filter(n=>
+(!area||n.area.toLowerCase().includes(area)) &&
+(!service||n.service===service) &&
+(!availability||(availability==='Available'&&n.available)||(availability==='Unavailable'&&!n.available))
+);
+
+document.getElementById('count').textContent=`Showing ${list.length} profiles`;
+
+document.getElementById('cards').innerHTML=list.length?list.map(n=>{
+const phone=n.phone;
+const display=`+${phone.slice(0,3)} ${phone.slice(3,6)} ${phone.slice(6,9)} ${phone.slice(9)}`;
+
+return `<article class="card">
+<div class="portrait">
+<img src="${n.photo}" alt="Nurse portrait" loading="lazy" onerror="this.style.display='none'">
+</div>
+<div class="info">
+<span class="status ${n.available?'available':'unavailable'}">${n.available?'AVAILABLE':'UNAVAILABLE'}</span>
+<h3>${n.name}</h3>
+<div class="speciality">${n.service}</div>
+<div class="detail">${n.qualification}</div>
+<div class="detail">${n.area}, Asaba</div>
+<div class="detail">${display}</div>
+<div class="actions">
+<a class="call" href="tel:+${phone}">Call</a>
+<a class="whatsapp" target="_blank" href="https://wa.me/${phone}">WhatsApp</a>
+</div>
+<button class="view" onclick="viewProfile(${n.id})">View Profile</button>
+</div>
+</article>`;
+}).join(''):'<div class="empty">No nurse profiles match your search.</div>';
+}
+
+function viewProfile(id){
+const n=nurses[id];
+document.getElementById('modalContent').innerHTML=`
+<h2>${n.name}</h2>
+<p><b>Service:</b> ${n.service}</p>
+<p><b>Qualification:</b> ${n.qualification}</p>
+<p><b>Location:</b> ${n.area}, Asaba</p>
+<p><b>Availability:</b> ${n.available?'Available':'Unavailable'}</p>
+<p><b>Contact:</b> +${n.phone}</p>
+<p>Sample demonstration profile. Verify professional registration and contact details before publishing or relying on this listing.</p>
+<a class="call" style="display:inline-block;padding:12px 18px" href="tel:+${n.phone}">Call nurse</a>`;
+document.getElementById('modal').style.display='flex';
+}
+
+function closeModal(){
+document.getElementById('modal').style.display='none';
+}
+
+['service','availability'].forEach(id=>
+document.getElementById(id).addEventListener('change',render)
+);
+
+document.getElementById('area').addEventListener('keydown',e=>{
+if(e.key==='Enter')render();
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+
+<title>MediReach | Find Healthcare in Asaba</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #e32636;
+    --dark: #111111;
+    --card: #1b1b1b;
+    --white: #ffffff;
+    --muted: #a5a5a5;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    line-height: 1.6;
+}
+
+header {
+    width: 100%;
+    padding: 19px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.location {
+    font-size: 12px;
+    color: #cccccc;
+    letter-spacing: 1px;
+}
+
+.hero {
+    padding: 85px 20px 75px;
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border: 1px solid #51252a;
+    background: #251619;
+    color: #ff737d;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero-label span {
+    width: 7px;
+    height: 7px;
+    background: var(--red);
+    border-radius: 50%;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 7vw, 61px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+    max-width: 620px;
+    margin: auto;
+    font-size: 16px;
+    color: #bcbcbc;
+    line-height: 1.8;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 25px;
+    background: var(--red);
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.hero-button:hover {
+    background: #c51d2c;
+}
+
+.section {
+    padding: 35px 7% 75px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading small {
+    color: #ff6974;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    margin: 8px 0;
+    letter-spacing: -0.7px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category {
+    display: block;
+    background: var(--card);
+    border: 1px solid #303030;
+    border-radius: 12px;
+    padding: 27px 23px;
+    text-decoration: none;
+    color: white;
+    transition: 0.25s;
+}
+
+.category:hover {
+    border-color: var(--red);
+    transform: translateY(-4px);
+}
+
+.category-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.icon-badge {
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    background: #32191c;
+    border: 1px solid #633038;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-badge svg {
+    width: 31px;
+    height: 31px;
+    stroke: #ff5966;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.category-tag {
+    color: #ff8991;
+    background: #301a1d;
+    border: 1px solid #54272d;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+}
+
+.category h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.category p {
+    color: #aaaaaa;
+    font-size: 13px;
+    min-height: 65px;
+}
+
+.category-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #ff5966;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.category-link span {
+    margin-left: 5px;
+}
+
+.info-section {
+    max-width: 1250px;
+    margin: 0 auto 70px;
+    padding: 0 7%;
+}
+
+.info-box {
+    background: #1b1b1b;
+    border: 1px solid #303030;
+    border-radius: 13px;
+    padding: 35px;
+}
+
+.info-box h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.info-box > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step-number {
+    color: var(--red);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.step h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer {
+    border-top: 1px solid #303030;
+    padding: 28px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.footer-logo span {
+    color: var(--red);
+}
+
+footer p {
+    color: #888888;
+    font-size: 12px;
+}
+
+@media (max-width: 750px) {
+    header {
+        padding: 17px 5%;
+    }
+
+    .hero {
+        padding: 70px 22px 55px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.3px;
+    }
+
+    .section {
+        padding: 25px 20px 55px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .category {
+        padding: 23px;
+    }
+
+    .category p {
+        min-height: auto;
+    }
+
+    .info-section {
+        padding: 0 20px;
+        margin-bottom: 50px;
+    }
+
+    .info-box {
+        padding: 25px 20px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    footer {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .logo {
+        font-size: 21px;
+    }
+
+    .location {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MEDI<span>REACH</span></div>
+    <div class="location">ASABA, DELTA STATE</div>
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-label">
+        <span></span>
+        YOUR HEALTHCARE CONNECTION IN ASABA
+    </div>
+
+    <h1>
+        Connecting you to<br>
+        the <span>care you need.</span>
+    </h1>
+
+    <p>
+        From finding a doctor to accessing nursing services
+        and locating a nearby pharmacy, MediReach makes it
+        easier to discover and contact healthcare providers
+        across Asaba.
+    </p>
+
+    <a href="#services" class="hero-button">
+        Explore Healthcare Services
+    </a>
+
+</section>
+
+
+<section class="section" id="services">
+
+    <div class="section-heading">
+        <small>OUR SERVICES</small>
+        <h2>Find the care you need</h2>
+        <p>
+            Explore healthcare professionals and services
+            available in your area.
+        </p>
+    </div>
+
+    <div class="categories">
+
+        <!-- DOCTORS -->
+
+        <a href="doctors.html" class="category">
+
+            <div class="category-top">
+
+                <div class="icon-badge">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M11 5H7a2 2 0 0 0-2 2v5"/>
+                        <path d="M5 12v2a11 11 0 0 0 22 0v-2"/>
+                        <path d="M21 5h4a2 2 0 0 1 2 2v5"/>
+                        <path d="M16 10v8"/>
+                        <path d="M12 14h8"/>
+                        <path d="M16 25v3"/>
+                        <path d="M12 28h8"/>
+                    </svg>
+                </div>
+
+                <span class="category-tag">DOCTOR</span>
+
+            </div>
+
+            <h3>Doctors</h3>
+
+            <p>
+                Discover medical doctors across different
+                specialities and connect with them directly.
+            </p>
+
+            <span class="category-link">
+                Explore doctors <span>→</span>
+            </span>
+
+        </a>
+
+
+        <!-- NURSES -->
+
+        <a href="nurses.html" class="category">
+
+            <div class="category-top">
+
+                <div class="icon-badge">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M16 4v7"/>
+                        <path d="M12.5 7.5h7"/>
+                        <path d="M7 12a9 9 0 0 0 18 0"/>
+                        <path d="M16 21v7"/>
+                        <path d="M11 28h10"/>
+                        <path d="M10 15c1 3 3 4 6 4s5-1 6-4"/>
+                    </svg>
+                </div>
+
+                <span class="category-tag">NURSING CARE</span>
+
+            </div>
+
+            <h3>Nurses</h3>
+
+            <p>
+                Find qualified nurses offering professional
+                nursing and care services.
+            </p>
+
+            <span class="category-link">
+                Explore nurses <span>→</span>
+            </span>
+
+        </a>
+
+
+        <!-- PHARMACIES -->
+
+        <a href="pharmacies.html" class="category">
+
+            <div class="category-top">
+
+                <div class="icon-badge">
+                    <svg viewBox="0 0 32 32">
+                        <rect x="4" y="9" width="24" height="14"
+                              rx="7" transform="rotate(-35 16 16)"/>
+                        <path d="m12 12 8 8"/>
+                        <path d="M16 7v6"/>
+                        <path d="M13 10h6"/>
+                    </svg>
+                </div>
+
+                <span class="category-tag">PHARMACY</span>
+
+            </div>
+
+            <h3>Pharmacies</h3>
+
+            <p>
+                Locate pharmacies in Asaba and explore
+                their services and contact information.
+            </p>
+
+            <span class="category-link">
+                Explore pharmacies <span>→</span>
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="info-section">
+
+    <div class="info-box">
+
+        <h2>Healthcare access made simpler</h2>
+
+        <p>
+            MediReach helps you find healthcare providers
+            and connect with them without unnecessary steps.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">01 / DISCOVER</div>
+                <h3>Choose your service</h3>
+                <p>
+                    Browse doctors, nurses and pharmacies
+                    listed on MediReach.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02 / CONNECT</div>
+                <h3>Find a provider</h3>
+                <p>
+                    View provider information and check
+                    their listed availability.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03 / CONTACT</div>
+                <h3>Reach out directly</h3>
+                <p>
+                    Contact the provider to discuss
+                    your healthcare needs and services.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <div class="footer-logo">
+        MEDI<span>REACH</span>
+    </div>
+
+    <p>
+        Connecting Asaba to healthcare.
+    </p>
+
+    <p>
+        © 2026 MediReach. All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Doctors | MediReach</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080808;color:#fff}
+header{padding:20px;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#e50914}
+.back{color:white;text-decoration:none;font-size:13px}
+.hero{padding:35px 20px 25px}
+.hero small{color:#e50914;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:30px;margin:13px 0}
+.hero p{color:#aaa;line-height:1.6;font-size:14px}
+.search-area{padding:0 20px 22px}
+label{display:block;margin-bottom:9px;font-size:14px;font-weight:bold}
+input,select{width:100%;padding:15px;border-radius:7px;border:1px solid #393939;background:#151515;color:white;font-size:14px}
+.search-area button{width:100%;padding:14px;margin-top:10px;background:#e50914;border:0;border-radius:7px;color:white;font-weight:bold}
+.filters{padding:0 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.results{padding:10px 20px 20px}
+.results h2{font-size:20px;margin-bottom:7px}
+.results p{color:#999;font-size:13px}
+.doctor-grid{padding:0 20px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.doctor-card{background:#141414;border:1px solid #292929;border-radius:10px;overflow:hidden}
+.doctor-card img{width:100%;height:155px;object-fit:cover;background:#292929}
+.card-content{padding:12px}
+.status{display:inline-block;font-size:9px;font-weight:bold;padding:6px 7px;border-radius:4px;margin-bottom:9px}
+.available{background:#123d25;color:#65e995}
+.unavailable{background:#481a1d;color:#ff858b}
+.doctor-card h3{font-size:14px;margin-bottom:6px}
+.speciality{color:#e50914;font-size:12px;margin-bottom:8px}
+.details{color:#aaa;font-size:11px;line-height:1.8}
+.profile-button{width:100%;padding:10px;margin-top:12px;border:1px solid #e50914;background:transparent;color:white;border-radius:5px;font-size:11px;font-weight:bold}
+.contact-links{display:flex;gap:7px;margin-top:9px}
+.contact-links a{flex:1;text-align:center;text-decoration:none;padding:10px 3px;border-radius:5px;font-size:10px;font-weight:bold}
+.whatsapp{background:#168b49;color:white}
+.call{background:#292929;color:white}
+.no-results{grid-column:1/-1;text-align:center;padding:35px;color:#aaa;line-height:1.7}
+.modal{display:none;position:fixed;inset:0;background:#000e;z-index:10;padding:25px 15px;overflow-y:auto}
+.modal-content{max-width:430px;margin:20px auto;padding:20px;background:#171717;border:1px solid #393939;border-radius:12px}
+.modal-content img{width:120px;height:120px;object-fit:cover;border-radius:50%;display:block;margin:10px auto 18px}
+.modal-content h2{text-align:center;margin-bottom:8px}
+.modal-content .speciality{text-align:center}
+.modal-details{color:#ccc;font-size:14px;line-height:2;margin-top:18px}
+.close-button{width:100%;padding:13px;margin-top:15px;border:0;background:#e50914;color:white;border-radius:6px;font-weight:bold}
+footer{border-top:1px solid #292929;padding:25px;text-align:center;color:#888;font-size:12px}
+@media(min-width:700px){
+.doctor-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">MEDI<span>REACH</span></div>
+<a href="index.html" class="back">← Home</a>
+</header>
+
+<section class="hero">
+<small>MEDIREACH DOCTOR DIRECTORY</small>
+<h1>Find the right doctor.</h1>
+<p>Discover doctors around Asaba, explore their specialities, check availability and contact them directly.</p>
+</section>
+
+<section class="search-area">
+<label for="location">Where do you want to find a doctor?</label>
+<input id="location" list="areas" placeholder="Example: Anwai Campus">
+
+<datalist id="areas">
+<option value="Anwai Campus">
+<option value="Okpanam Road">
+<option value="Nnebisi Road">
+<option value="Asaba City Centre">
+<option value="Summit Road">
+<option value="DLA Road">
+<option value="Cable Point">
+<option value="Jesus Saves Road">
+<option value="Government House">
+<option value="GRA Asaba">
+</datalist>
+
+<button onclick="searchDoctors()">SEARCH DOCTORS</button>
+</section>
+
+<section class="filters">
+<select id="specialityFilter" onchange="displayDoctors()">
+<option value="all">All Specialities</option>
+</select>
+
+<select id="availabilityFilter" onchange="displayDoctors()">
+<option value="all">All Availability</option>
+<option value="Available">Available</option>
+<option value="Unavailable">Unavailable</option>
+</select>
+</section>
+
+<section class="results">
+<h2>Doctors near you</h2>
+<p id="resultCount">Showing 50 profiles</p>
+</section>
+
+<section class="doctor-grid" id="doctorGrid"></section>
+
+<div class="modal" id="doctorModal" onclick="closeOutside(event)">
+<div class="modal-content" id="modalContent"></div>
+</div>
+
+<footer>MediReach — Connecting Asaba to healthcare.</footer>
+
+<script>
+const numbers=[
+"2349017294073",
+"2348148130315"
+];
+
+const areas=[
+{name:"Anwai Campus",lat:6.1900,lon:6.7350},
+{name:"Okpanam Road",lat:6.2200,lon:6.7000},
+{name:"Nnebisi Road",lat:6.2000,lon:6.7100},
+{name:"Asaba City Centre",lat:6.1980,lon:6.7150},
+{name:"Summit Road",lat:6.2050,lon:6.7250},
+{name:"DLA Road",lat:6.1900,lon:6.7100},
+{name:"Cable Point",lat:6.1750,lon:6.7350},
+{name:"Jesus Saves Road",lat:6.2150,lon:6.7200},
+{name:"Government House",lat:6.2100,lon:6.7300},
+{name:"GRA Asaba",lat:6.2050,lon:6.7400}
+];
+
+const names=[
+"Daniel Okafor","Grace Eze","Michael Nwosu","Chiamaka Obi",
+"David Omoregie","Sarah Nnamdi","Samuel Umeh","Esther Chukwu",
+"Emeka Ibe","Victoria Ojo","Joseph Ekanem","Mary Okon",
+"Peter Ugwu","Ruth Adebayo","Joshua Eze","Adaobi Nwankwo",
+"Benjamin Okocha","Deborah James","Nathaniel Osei","Faith Nwachukwu",
+"Anthony Bello","Jennifer Musa","Francis Okeke","Rebecca Onu",
+"Stephen Opara","Patience Eze","Gabriel Onoh","Blessing Iro",
+"Christopher Nnamani","Joy Uche","Paul Chima","Elizabeth Ojo",
+"Andrew Obi","Miriam Okafor","Matthew Eze","Chisom Umeh",
+"Emmanuel Oko","Janet Nwosu","Philip Okon","Rosemary Ibe",
+"Isaac Nwankwo","Abigail Onoh","Daniel Opara","Helen Chukwu",
+"Mark Ekanem","Mercy Ugwu","John Nnamdi","Sophia Osei",
+"Simon Bello","Gloria James"
+];
+
+const specialities=[
+"General Practitioner","Paediatrician","Cardiologist",
+"Dermatologist","Gynaecologist","Orthopaedic Doctor",
+"Dentist","Neurologist","Ophthalmologist","Psychiatrist"
+];
+
+const qualifications=[
+"MBBS","MBBS, FWACP","MBBS, FMCP",
+"MBBS, FWACS","BDS","MBBS, FMCOG"
+];
+
+/* Real photographic portraits of Black healthcare professionals.
+   The eight images are assigned randomly to the profiles. */
+
+const doctorPhotos=[
+"https://images.pexels.com/photos/19596247/pexels-photo-19596247.jpeg?auto=compress&cs=tinysrgb&w=800",
+"https://images.pexels.com/photos/6098068/pexels-photo-6098068.jpeg?auto=compress&cs=tinysrgb&w=800",
+"https://images.pexels.com/photos/5452256/pexels-photo-5452256.jpeg?auto=compress&cs=tinysrgb&w=800",
+"https://images.pexels.com/photos/6098061/pexels-photo-6098061.jpeg?auto=compress&cs=tinysrgb&w=800",
+"https://images.pexels.com/photos/18828744/pexels-photo-18828744.jpeg?auto=compress&cs=tinysrgb&w=800",
+"https://images.pexels.com/photos/6098069/pexels-photo-6098069.jpeg?auto=compress&cs=tinysrgb&w=800",
+"https://images.pexels.com/photos/6303589/pexels-photo-6303589.jpeg?auto=compress&cs=tinysrgb&w=800",
+"https://images.pexels.com/photos/6303662/pexels-photo-6303662.jpeg?auto=compress&cs=tinysrgb&w=800"
+];
+
+function pick(arr){
+return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function distance(lat1,lon1,lat2,lon2){
+const R=6371;
+const rad=v=>v*Math.PI/180;
+const dLat=rad(lat2-lat1);
+const dLon=rad(lon2-lon1);
+const a=Math.sin(dLat/2)**2+
+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+const doctors=names.map((name,i)=>{
+const area=pick(areas);
+
+return{
+id:i+1,
+name:name,
+speciality:pick(specialities),
+qualification:pick(qualifications),
+area:area.name,
+lat:area.lat+(Math.random()-.5)*.004,
+lon:area.lon+(Math.random()-.5)*.004,
+available:Math.random()>.35,
+phone:pick(numbers),
+image:pick(doctorPhotos)
+};
+});
+
+const specialitySelect=document.getElementById("specialityFilter");
+
+[...new Set(specialities)].forEach(s=>{
+const option=document.createElement("option");
+option.value=s;
+option.textContent=s;
+specialitySelect.appendChild(option);
+});
+
+function findArea(input){
+const value=input.trim().toLowerCase();
+
+if(!value)return null;
+if(value==="awai campus"||value==="anwai")return areas[0];
+
+return areas.find(a=>a.name.toLowerCase()===value);
+}
+
+function searchDoctors(){
+const input=document.getElementById("location").value;
+
+if(input.trim()&&!findArea(input)){
+alert("Please select an area from the suggestions.");
+return;
+}
+
+displayDoctors();
+}
+
+function phoneText(phone){
+return "+"+phone.slice(0,3)+" "+phone.slice(3,6)+" "+phone.slice(6);
+}
+
+function contactLinks(doctor){
+const message=encodeURIComponent(
+"Hello, I found your profile on MediReach. I would like more information."
+);
+
+return `
+<div class="contact-links">
+<a class="whatsapp" href="https://wa.me/${doctor.phone}?text=${message}" target="_blank">WHATSAPP</a>
+<a class="call" href="tel:+${doctor.phone}">CALL</a>
+</div>`;
+}
+
+function displayDoctors(){
+const grid=document.getElementById("doctorGrid");
+
+const speciality=specialitySelect.value;
+const availability=document.getElementById("availabilityFilter").value;
+const selectedArea=findArea(document.getElementById("location").value);
+
+let filtered=doctors.filter(d=>{
+const matchSpeciality=speciality==="all"||d.speciality===speciality;
+const status=d.available?"Available":"Unavailable";
+const matchAvailability=availability==="all"||status===availability;
+
+return matchSpeciality&&matchAvailability;
+});
+
+if(selectedArea){
+filtered=filtered.map(d=>({
+...d,
+distance:distance(selectedArea.lat,selectedArea.lon,d.lat,d.lon)
+}));
+
+filtered.sort((a,b)=>a.distance-b.distance);
+}
+
+document.getElementById("resultCount").textContent=
+`Showing ${filtered.length} profiles`+
+(selectedArea?` near ${selectedArea.name} (estimated distance)`:"");
+
+if(!filtered.length){
+grid.innerHTML='<div class="no-results">No doctors match your search. Try another filter.</div>';
+return;
+}
+
+grid.innerHTML=filtered.map(d=>`
+<article class="doctor-card">
+
+<img src="${d.image}" alt="Black healthcare professional" loading="lazy">
+
+<div class="card-content">
+
+<span class="status ${d.available?"available":"unavailable"}">
+${d.available?"AVAILABLE":"UNAVAILABLE"}
+</span>
+
+<h3>${d.name}</h3>
+
+<div class="speciality">${d.speciality}</div>
+
+<div class="details">
+${d.qualification}<br>
+${d.area}<br>
+${selectedArea?d.distance.toFixed(1)+" km away (estimate)":"Asaba, Delta State"}<br>
+${phoneText(d.phone)}
+</div>
+
+<button class="profile-button" onclick="showProfile(${d.id})">
+VIEW PROFILE
+</button>
+
+${contactLinks(d)}
+
+</div>
+</article>
+`).join("");
+}
+
+function showProfile(id){
+const d=doctors.find(x=>x.id===id);
+
+document.getElementById("modalContent").innerHTML=`
+<img src="${d.image}" alt="Black healthcare professional">
+
+<span class="status ${d.available?"available":"unavailable"}">
+${d.available?"AVAILABLE":"UNAVAILABLE"}
+</span>
+
+<h2>${d.name}</h2>
+
+<div class="speciality">${d.speciality}</div>
+
+<div class="modal-details">
+<p><strong>Qualification:</strong> ${d.qualification}</p>
+<p><strong>Office area:</strong> ${d.area}</p>
+<p><strong>Location:</strong> Asaba, Delta State</p>
+<p><strong>Availability:</strong> ${d.available?"Available":"Unavailable"}</p>
+<p><strong>Contact:</strong> ${phoneText(d.phone)}</p>
+</div>
+
+${contactLinks(d)}
+
+<button class="close-button" onclick="closeProfile()">CLOSE PROFILE</button>
+`;
+
+document.getElementById("doctorModal").style.display="block";
+}
+
+function closeProfile(){
+document.getElementById("doctorModal").style.display="none";
+}
+
+function closeOutside(event){
+if(event.target.id==="doctorModal"){
+closeProfile();
+}
+}
+
+displayDoctors();
+</script>
+
+</body>
+</html>

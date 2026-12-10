@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmacies | MediReach</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101010;color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:#ed2424}
+header a{color:#fff;text-decoration:none;font-size:14px}
+.container{width:90%;max-width:1200px;margin:auto}
+.hero{padding:45px 0 28px}
+.tag{color:#ed2424;font-size:13px;font-weight:bold;letter-spacing:1.5px;margin-bottom:14px}
+h1{font-size:42px;line-height:1.15;margin-bottom:13px}
+.hero p{color:#aaa;font-size:16px;line-height:1.7;max-width:650px}
+.search-area{display:flex;gap:10px;margin:28px 0 18px}
+.search-area input{flex:1;min-width:0;padding:17px;border:1px solid #333;border-radius:8px;background:#1b1b1b;color:#fff;font-size:15px;outline:none}
+.search-area button{border:0;background:#ed2424;color:#fff;padding:0 23px;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px}
+.filters select{width:100%;padding:15px;background:#1b1b1b;color:#fff;border:1px solid #333;border-radius:8px;font-size:14px}
+.section-title{font-size:25px;margin:10px 0 22px}
+.pharmacy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:55px}
+.card{background:#191919;border:1px solid #292929;border-radius:12px;overflow:hidden}
+.card img{width:100%;height:190px;object-fit:cover;display:block;background:#222}
+.card-content{padding:17px}
+.card h3{font-size:20px;margin-bottom:10px;line-height:1.3}
+.location{color:#aaa;font-size:14px;line-height:1.5;margin-bottom:13px}
+.info{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.info span{background:#292929;color:#ddd;padding:7px 9px;border-radius:5px;font-size:12px}
+.contact-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.contact-buttons a{text-decoration:none;text-align:center;padding:12px 5px;border-radius:7px;font-weight:bold;font-size:14px}
+.call-btn{background:#ed2424;color:#fff}
+.whatsapp-btn{background:#168b49;color:#fff}
+.details-btn{display:block;width:100%;margin-top:12px;padding:12px;background:transparent;color:#fff;border:1px solid #444;border-radius:7px;cursor:pointer;font-size:14px}
+.details-btn:hover{border-color:#ed2424}
+.empty{display:none;color:#aaa;text-align:center;padding:35px 10px;grid-column:1/-1}
+footer{border-top:1px solid #292929;padding:28px 5%;text-align:center;color:#888;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10;padding:20px;align-items:center;justify-content:center}
+.modal-box{background:#1b1b1b;border:1px solid #333;border-radius:12px;padding:25px;width:100%;max-width:450px;position:relative}
+.modal-box h2{font-size:25px;margin-bottom:15px}
+.modal-box p{color:#bbb;line-height:1.7;margin-bottom:12px;font-size:15px}
+.close{position:absolute;right:18px;top:15px;background:none;color:#fff;border:0;font-size:27px;cursor:pointer}
+
+@media(max-width:600px){
+header{padding:19px 5%}
+.logo{font-size:22px}
+.hero{padding-top:35px}
+h1{font-size:34px}
+.hero p{font-size:15px}
+.search-area{flex-direction:column}
+.search-area button{padding:16px}
+.filters{grid-template-columns:1fr 1fr}
+.pharmacy-grid{gap:12px}
+.card img{height:135px}
+.card-content{padding:12px}
+.card h3{font-size:16px}
+.location{font-size:12px}
+.info span{font-size:10px;padding:6px}
+.contact-buttons a{font-size:11px;padding:11px 3px}
+.details-btn{font-size:12px;padding:10px 5px}
+}
+@media(max-width:360px){
+.pharmacy-grid{grid-template-columns:1fr}
+.card img{height:190px}
+.contact-buttons a{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">MEDI<span>REACH</span></div>
+<a href="index.html">Home</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<div class="tag">YOUR HEALTHCARE CONNECTION IN ASABA</div>
+<h1>Find a pharmacy<br>near you.</h1>
+<p>Discover pharmacies around Asaba and find the right place to get the medicines and healthcare products you need.</p>
+</section>
+
+<div class="search-area">
+<input type="text" id="searchInput" placeholder="Search pharmacy or area in Asaba...">
+<button onclick="filterPharmacies()">SEARCH PHARMACIES</button>
+</div>
+
+<div class="filters">
+<select id="areaFilter" onchange="filterPharmacies()">
+<option value="">All areas</option>
+<option value="GRA Phase I">GRA Phase I</option>
+<option value="Umuagu">Umuagu</option>
+<option value="Central Area">Central Area</option>
+<option value="Umuezei">Umuezei</option>
+<option value="Okpanam Road">Okpanam Road</option>
+</select>
+
+<select id="serviceFilter" onchange="filterPharmacies()">
+<option value="">All services</option>
+<option value="Prescription medicines">Prescription medicines</option>
+<option value="Over-the-counter medicines">Over-the-counter medicines</option>
+<option value="Health products">Health products</option>
+<option value="Medical supplies">Medical supplies</option>
+</select>
+</div>
+
+<h2 class="section-title">Pharmacies in Asaba</h2>
+
+<div class="pharmacy-grid" id="pharmacyGrid">
+
+<!-- PHARMACY 1 -->
+<div class="card" data-area="GRA Phase I" data-service="Prescription medicines,Health products">
+<img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=800&q=80" alt="Pharmacy interior">
+<div class="card-content">
+<h3>Paxs Pharmacy</h3>
+<p class="location">4 Okpanam Road, opposite Shoprite, GRA Phase I, Asaba</p>
+<div class="info"><span>Prescription medicines</span><span>Health products</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2348148130315">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2348148130315" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 2 -->
+<div class="card" data-area="Umuagu" data-service="Over-the-counter medicines,Health products">
+<img src="https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80" alt="Pharmacy shelves">
+<div class="card-content">
+<h3>Aston Pharmacy</h3>
+<p class="location">105 DLA Road, Umuagu, Asaba</p>
+<div class="info"><span>Over-the-counter medicines</span><span>Health products</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2349017294073">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2349017294073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 3 -->
+<div class="card" data-area="Okpanam Road" data-service="Prescription medicines,Medical supplies">
+<img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=800&q=80" alt="Medicine display">
+<div class="card-content">
+<h3>Mega Bliss Pharmacy</h3>
+<p class="location">Okpanam Road, Central Area, Asaba</p>
+<div class="info"><span>Prescription medicines</span><span>Medical supplies</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2348148130315">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2348148130315" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 4 -->
+<div class="card" data-area="GRA Phase I" data-service="Health products,Over-the-counter medicines">
+<img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=800&q=80" alt="Pharmacy store">
+<div class="card-content">
+<h3>Samara Pharmacy</h3>
+<p class="location">Infant Jesus Road, GRA Phase I, Asaba</p>
+<div class="info"><span>Health products</span><span>Over-the-counter medicines</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2349017294073">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2349017294073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 5 -->
+<div class="card" data-area="GRA Phase I" data-service="Prescription medicines,Health products">
+<img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80" alt="Medicine shelves">
+<div class="card-content">
+<h3>Kareda Pharmacy &amp; Stores</h3>
+<p class="location">Okpanam Road, GRA Phase I, Asaba</p>
+<div class="info"><span>Prescription medicines</span><span>Health products</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2348148130315">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2348148130315" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 6 -->
+<div class="card" data-area="GRA Phase I" data-service="Prescription medicines,Medical supplies">
+<img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=800&q=80" alt="Pharmacy products">
+<div class="card-content">
+<h3>Maxihealth Pharmacy</h3>
+<p class="location">Plot 146, Okpanam Road, opposite Globus Bank, GRA Phase I, Asaba</p>
+<div class="info"><span>Prescription medicines</span><span>Medical supplies</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2349017294073">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2349017294073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 7 -->
+<div class="card" data-area="Central Area" data-service="Over-the-counter medicines,Health products">
+<img src="https://images.unsplash.com/photo-1576075796778-7b5a5a9b3f3b?auto=format&fit=crop&w=800&q=80" alt="Pharmacy interior">
+<div class="card-content">
+<h3>Zion HillTop Pharmacy Asaba</h3>
+<p class="location">2 Memeh Road, off Mariam Babangida Road, Central Area, Asaba</p>
+<div class="info"><span>Over-the-counter medicines</span><span>Health products</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2348148130315">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2348148130315" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 8 -->
+<div class="card" data-area="GRA Phase I" data-service="Prescription medicines,Health products">
+<img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=800&q=80" alt="Pharmacy products">
+<div class="card-content">
+<h3>Hillkare Pharmacy</h3>
+<p class="location">22 Infant Jesus Road, GRA Phase I, Asaba</p>
+<div class="info"><span>Prescription medicines</span><span>Health products</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2349017294073">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2349017294073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 9 -->
+<div class="card" data-area="Umuagu" data-service="Medical supplies,Over-the-counter medicines">
+<img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80" alt="Medical products">
+<div class="card-content">
+<h3>Kingspot Pharmacy Ltd</h3>
+<p class="location">2 Falcon Club Road, Umuagu, Asaba</p>
+<div class="info"><span>Medical supplies</span><span>Over-the-counter medicines</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2348148130315">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2348148130315" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 10 -->
+<div class="card" data-area="Central Area" data-service="Prescription medicines,Health products">
+<img src="https://images.unsplash.com/photo-1563213126-a4273aed2016?auto=format&fit=crop&w=800&q=80" alt="Pharmacy shelves">
+<div class="card-content">
+<h3>Jojeth Pharmacy and Stores Limited</h3>
+<p class="location">No. 1 Okpanam Road, opposite Co-operative House, Central Area, Asaba</p>
+<div class="info"><span>Prescription medicines</span><span>Health products</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2349017294073">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2349017294073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 11 -->
+<div class="card" data-area="Umuagu" data-service="Over-the-counter medicines,Medical supplies">
+<img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=800&q=80" alt="Pharmacy supplies">
+<div class="card-content">
+<h3>Chiff Pharmacy</h3>
+<p class="location">DLA Road, Umuagu, Asaba</p>
+<div class="info"><span>Over-the-counter medicines</span><span>Medical supplies</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2348148130315">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2348148130315" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 12 -->
+<div class="card" data-area="GRA Phase I" data-service="Prescription medicines,Health products">
+<img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80" alt="Medicine display">
+<div class="card-content">
+<h3>Chillon Pharmacy and Stores</h3>
+<p class="location">Don Vickson Plaza, 61 Nwawolor Market Road, GRA Phase I, Asaba</p>
+<div class="info"><span>Prescription medicines</span><span>Health products</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2349017294073">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2349017294073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 13 -->
+<div class="card" data-area="Umuezei" data-service="Over-the-counter medicines,Health products">
+<img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=800&q=80" alt="Pharmacy interior">
+<div class="card-content">
+<h3>Golden Jubilee Pharmacy</h3>
+<p class="location">9 Ezenei Avenue, Umuezei, Asaba</p>
+<div class="info"><span>Over-the-counter medicines</span><span>Health products</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2348148130315">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2348148130315" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 14 -->
+<div class="card" data-area="Central Area" data-service="Medical supplies,Prescription medicines">
+<img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=800&q=80" alt="Medicine display">
+<div class="card-content">
+<h3>Health Wise Pharmacy</h3>
+<p class="location">Shop 8, Victoria Plaza, off Nnebisi Road, Asaba</p>
+<div class="info"><span>Medical supplies</span><span>Prescription medicines</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2349017294073">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2349017294073" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<!-- PHARMACY 15 -->
+<div class="card" data-area="GRA Phase I" data-service="Prescription medicines,Medical supplies">
+<img src="https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&w=800&q=80" alt="Pharmacy shelves">
+<div class="card-content">
+<h3>Strides Pharmacy</h3>
+<p class="location">16 Chinedu-Obodo Road, behind Central Hospital, GRA Phase I, Asaba</p>
+<div class="info"><span>Prescription medicines</span><span>Medical supplies</span></div>
+<div class="contact-buttons">
+<a class="call-btn" href="tel:+2348148130315">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/2348148130315" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<button class="details-btn" onclick="showDetails(this)">View Details</button>
+</div>
+</div>
+
+<div class="empty" id="emptyMessage">No pharmacies match your search.</div>
+
+</div>
+</main>
+
+<div class="modal" id="detailsModal">
+<div class="modal-box">
+<button class="close" onclick="closeDetails()">&times;</button>
+<h2 id="modalName"></h2>
+<p id="modalLocation"></p>
+<p id="modalServices"></p>
+<p>Please contact the pharmacy to confirm its current address, medicine availability and opening hours.</p>
+</div>
+</div>
+
+<footer>
+MediReach — Connecting Asaba to healthcare.
+</footer>
+
+<script>
+function filterPharmacies(){
+const search=document.getElementById("searchInput").value.toLowerCase();
+const area=document.getElementById("areaFilter").value;
+const service=document.getElementById("serviceFilter").value;
+const cards=document.querySelectorAll(".card");
+let visible=0;
+
+cards.forEach(card=>{
+const text=card.innerText.toLowerCase();
+const matchesSearch=text.includes(search);
+const matchesArea=!area || card.dataset.area===area;
+const matchesService=!service || card.dataset.service.includes(service);
+
+if(matchesSearch && matchesArea && matchesService){
+card.style.display="";
+visible++;
+}else{
+card.style.display="none";
+}
+});
+
+document.getElementById("emptyMessage").style.display=visible===0?"block":"none";
+}
+
+document.getElementById("searchInput").addEventListener("input",filterPharmacies);
+
+function showDetails(button){
+const card=button.closest(".card");
+document.getElementById("modalName").textContent=card.querySelector("h3").textContent;
+document.getElementById("modalLocation").textContent=card.querySelector(".location").textContent;
+document.getElementById("modalServices").textContent="Services: "+card.querySelector(".info").innerText;
+document.getElementById("detailsModal").style.display="flex";
+}
+
+function closeDetails(){
+document.getElementById("detailsModal").style.display="none";
+}
+
+document.getElementById("detailsModal").addEventListener("click",function(event){
+if(event.target===this)closeDetails();
+});
+</script>
+
+</body>
+</html>
